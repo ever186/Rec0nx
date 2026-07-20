@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconx"
+version = "0.2.0"
+description = "Consola CLI de reconocimiento sigiloso para pentest autorizado (web, APIs, dominios) con detección activa no destructiva."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ReconX" }]
+keywords = ["pentest", "recon", "security", "nuclei", "stealth", "dast"]
+dependencies = ["httpx>=0.24", "rich>=13.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+reconx = "reconx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["reconx*"]
